@@ -1,4 +1,4 @@
-`KrizVibe Editor — Official Documentation & Wiki
+*KrizVibe Editor — Official Documentation & Wiki*
 
 A lightweight, browser-based AI code playground and IDE powered by Monaco
 Editor, instant sandboxed preview, and multi-file code injection.
@@ -175,4 +175,3 @@ open-source use.
 KrizVibe Editor
 Created & Maintained by Kashif Raza (@altkriz)
 Website: altkriz.github.io
-`
