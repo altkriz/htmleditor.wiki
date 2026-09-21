@@ -1,298 +1,177 @@
-# KrizVibe Editor Wiki
+KrizVibe Editor — Official Documentation & Wiki
 
-> AI-powered HTML/CSS/JS playground with Monaco editor, live preview and AI website generation.
+A lightweight, browser-based AI code playground and IDE powered by Monaco
+Editor, instant sandboxed preview, and multi-file code injection.
 
----
+📖 Overview
 
-# Overview
+KrizVibe Editor is a client-side web development playground designed to make
+prototyping and web experimentation immediate and interactive.
 
-KrizVibe Editor is a browser-based AI coding environment that allows users to build complete websites visually and interactively.
+It unifies:
 
-It combines:
+  - Triple-Model Monaco Editor (HTML, CSS, JavaScript)
+  - Isolated Sandboxed Live Preview
+  - KrizVibe AI Assistant (Natural Language to Web Code)
+  - Private Client-Side Project Storage (localStorage)
+  - Single-File Bundler & Exporter
 
-- HTML editor
-- CSS editor
-- JavaScript editor
-- Live preview
-- AI website generator
-- Local project saving
+Everything runs directly in the browser with zero build configuration required.
 
-Everything runs inside the browser.
+🌟 Core Features
 
----
+1. KrizVibe AI Assistant
 
-# Features
+The built-in assistant translates natural language prompts into complete,
+runnable web components or entire web pages.
 
-## KrizVibe AI
+  - Multi-Tab Generation: Produces unified HTML structure, CSS styling, and
+    JavaScript logic simultaneously.
+  - Context Awareness: Reads the current active code buffer in your editor to
+    make progressive edits and updates.
+  - Client-Side Extraction: Parses and maps incoming code blocks directly into
+    their designated Monaco editor instances without page reloads.
 
-AI assistant that generates complete websites.
+2. Triple Monaco Editor Engine
 
-### Example
+Powered by the VS Code core (monaco-editor):
 
-```
-Create a glassmorphism login page
-```
+  - Full syntax highlighting, auto-closing tags, and bracket-pair colorization.
+  - IntelliSense autocompletion and error diagnostics.
+  - Independent models for HTML, CSS, and JS with zero context contamination.
+  - Custom Obsidian-Glow dark theme optimized for readability.
 
-AI returns:
+3. Isolated Live Preview
 
-```
+  - Real-Time Hot Reloading: Changes are compiled and injected using debounced
+    background updates.
+  - Sandboxed Execution: The preview executes inside a secure iframe
+    (sandbox="allow-scripts allow-modals allow-forms"), isolating user scripts
+    from parent window storage and cookies.
+  - Popout Mode: Test responsive designs or fullscreen apps in an independent
+    browser tab with one click.
+
+4. Zero-Cloud Local Storage
+
+All project data is stored entirely on the client side:
+
+  - Privacy First: No user accounts, passwords, or tracking databases.
+  - Session Auto-Drafting: Current progress is automatically preserved across
+    refreshes.
+  - Project Manager: Save, inspect, switch, and delete multiple named projects
+    from the sidebar.
+
+🖥️ UI Architecture & Layout
+
++-------------------------------------------------------------+
+| App Header: Brand | Project Selector | Run | Save | Export   |
++------------------------------+------------------------------+
+| Monaco Editor Pane           | Live Preview Pane            |
+|                              |                              |
+| [ HTML ] [ CSS ] [ JS ]      | [ URL Bar: localhost/preview ]|
+| ---------------------------- | ---------------------------- |
+|                              |                              |
+| Line 1: <div>                | +--------------------------+ |
+| Line 2:   ...                | | Sandboxed Iframe Window  | |
+| Line 3: </div>               | |                          | |
+|                              | +--------------------------+ |
++------------------------------+------------------------------+
+| AI Drawer (Collapsible): Assistant Output & Prompt Bar       |
++-------------------------------------------------------------+
+
+⚙️ Frontend Code Parsing & Injection
+
+KrizVibe Editor uses a structured envelope protocol to safely split AI output
+and direct it into the corresponding Monaco editor models:
+
+1. Output Format
+
 [HTML]
-...
+<!-- HTML code structure -->
 
 [CSS]
-...
+/* CSS styling rules */
 
 [JS]
-...
-```
+// JavaScript application logic
 
-Editor automatically injects code.
+2. Client-Side Regex Extraction Logic
 
----
+The browser processes the incoming response string with standard pattern
+matching:
 
-## Triple Editor
+// Extract isolated blocks
+const htmlMatch = reply.match(/\[HTML\]([\s\S]*?)(?=\[CSS\]|$)/i);
+const cssMatch  = reply.match(/\[CSS\]([\s\S]*?)(?=\[JS\]|$)/i);
+const jsMatch   = reply.match(/\[JS\]([\s\S]*?)$/i);
 
-Three Monaco editors:
+// Inject extracted code into Monaco models
+if (htmlMatch && htmlMatch[1].trim()) htmlModel.setValue(htmlMatch[1].trim());
+if (cssMatch && cssMatch[1].trim())   cssModel.setValue(cssMatch[1].trim());
+if (jsMatch && jsMatch[1].trim())     jsModel.setValue(jsMatch[1].trim());
 
-```
-HTML Editor
-CSS Editor
-JS Editor
-```
+// Trigger preview compilation
+updatePreview();
 
-Features:
+⌨️ Keyboard Shortcuts
 
-- Syntax highlighting
-- IntelliSense
-- Auto formatting
-- Tabs
-- VS Code engine
+| Shortcut                                                       | Action                                 |
+| :------------------------------------------------------------- | :------------------------------------- |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> / <kbd>Cmd</kbd> + <kbd>S</kbd> | Save current project to LocalStorage   |
+| <kbd>Enter</kbd> (in AI Input)                                 | Send generation prompt to AI Assistant |
+| <kbd>F1</kbd> (in Editor)                                      | Open Monaco Command Palette            |
+| <kbd>Ctrl</kbd> + <kbd>F</kbd> / <kbd>Cmd</kbd> + <kbd>F</kbd> | Search within active editor tab        |
 
----
+📦 Project Structure
 
-## Live Preview
-
-Real-time preview updates automatically.
-
-Workflow:
-
-```
-Write Code
-     ↓
-Preview Updates
-     ↓
-Edit Again
-```
-
-Supports:
-
-- New tab preview
-- Fullscreen preview
-- Instant rendering
-
----
-
-## Local Project Saving
-
-Projects saved using localStorage.
-
-```
-No server
-No database
-No login
-```
-
-You can:
-
-- Save project
-- Load project
-- Delete project
-- Auto-save drafts
-
----
-
-# UI Layout
-
-```
-+------------------------------+
-| Toolbar                      |
-+------------------------------+
-| HTML | CSS | JS              |
-| Editor Panels                |
-+------------------------------+
-| Live Preview                 |
-+------------------------------+
-| AI Assistant                 |
-+------------------------------+
-```
-
----
-
-# Getting Started
-
-## Open Locally
-
-```
-index.html
-```
-
-Just open in browser.
-
----
-
-## Host Online
-
-Upload to:
-
-```
-GitHub Pages
-Netlify
-Vercel
-Static Hosting
-```
-
-No backend required.
-
----
-
-# AI Injection System
-
-AI format:
-
-```
-[HTML]
-code
-
-[CSS]
-code
-
-[JS]
-code
-```
-
-Parser loads:
-
-```
-HTML → HTML editor
-CSS  → CSS editor
-JS   → JS editor
-```
-
----
-
-# Keyboard Shortcuts
-
-```
-CTRL + S        Save project
-CTRL + ENTER    Run preview
-CTRL + /        Toggle AI
-CTRL + SHIFT+P  Command menu
-```
-
----
-
-# Tech Stack
-
-```
-HTML
-CSS
-JavaScript
-Monaco Editor
-Pollinations AI
-LocalStorage
-FontAwesome
-```
-
----
-
-# Project Structure
-
-```
 htmleditor/
 │
-├── index.html
-├── favicon.ico
-├── img/
-├── README.md
-├── LEARN.md
-├── LICENSE.md
-└── SECURITY.md
-```
+├── index.html                   # Core application, UI & Monaco logic
+├── README.md                    # Repository overview & setup guide
+├── LICENSE                      # Open-source MIT license
+│
+└── img/                         # Application branding & standard web icons
+    ├── android-chrome-192x192.png
+    ├── android-chrome-512x512.png
+    ├── apple-touch-icon.png
+    ├── favicon-16x16.png
+    ├── favicon-32x32.png
+    ├── favicon.ico
+    └── krizvibebanner.png
 
----
+🛠️ Getting Started
 
-# Example Workflow
+Local Setup
 
-Step 1
+No build steps or dependencies required:
 
-```
-Open editor
-```
+1.  Clone or download the repository.
+2.  Open index.html directly in Google Chrome, Firefox, Brave, or Edge.
 
-Step 2
+Web Deployment
 
-```
-Ask AI:
-Create landing page
-```
+Deploy the static folder directly to any web host or CDN:
 
-Step 3
+  - GitHub Pages (Recommended)
+  - Cloudflare Pages
+  - Vercel / Netlify
 
-```
-AI generates website
-```
+🧰 Tech Stack
 
-Step 4
+  - Core: HTML5, Modern CSS (Custom Properties, Flexbox, CSS Grid), Vanilla
+    JavaScript (ES6+)
+  - Code Engine: Monaco Editor
+  - Typography: Space Grotesk & JetBrains Mono (Google Fonts)
+  - Icons: FontAwesome v6 & Custom Favicon Manifest
+  - Storage: HTML5 Web Storage API (localStorage)
 
-```
-Preview updates
-```
+📜 License
 
-Step 5
+Distributed under the MIT License. Free for personal, educational, and
+open-source use.
 
-```
-Save project
-```
+👤 Author & Maintainer
 
-Done.
-
----
-
-# Use Cases
-
-- Learn HTML CSS JS
-- AI website generator
-- Code playground
-- Rapid prototyping
-- UI testing
-- Teaching editor
-
----
-
-# Contributing
-
-You can contribute:
-
-```
-UI improvements
-AI tuning
-Bug fixes
-Features
-Performance
-```
-
----
-
-# License
-
-Open source
-
-Free to use
-
----
-
-# Author
-
-KrizVibe Editor  
-Created by Kashif Raza  
-https://github.com/altkriz
+KrizVibe Editor
+Created & Maintained by Kashif Raza (@altkriz)
+Website: altkriz.github.io
